@@ -1,5 +1,6 @@
 package com.example.routes
 
+import com.example.models.Cita
 import com.example.models.Response
 import com.example.services.CitaService
 import io.ktor.http.*
@@ -8,7 +9,7 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encodeToString
 
 fun Route.citaRoutes(citaService: CitaService) {
 
@@ -40,10 +41,7 @@ fun Route.citaRoutes(citaService: CitaService) {
                         HttpStatusCode.Created,
                         Response(
                             "Cita creada exitosamente",
-                            Json.encodeToString(
-                                com.example.models.Cita.serializer(),
-                                cita
-                            )
+                            Json.encodeToString<Cita>(cita)
                         )
                     )
                 }

@@ -1,13 +1,18 @@
 plugins {
-    alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.ktor)
+    kotlin("jvm") version "1.9.22"
+    kotlin("plugin.serialization") version "1.9.22"
+    application
 }
 
 group = "com.example"
-version = "0.0.1"
+version = "1.0.0"
 
 application {
-    mainClass = "io.ktor.server.netty.EngineMain"
+    mainClass.set("com.example.ApplicationKt")
+}
+
+repositories {
+    mavenCentral()
 }
 
 dependencies {
@@ -22,6 +27,9 @@ dependencies {
 
     // PostgreSQL Driver
     implementation("org.postgresql:postgresql:42.7.1")
+
+    // Variables de entorno (.env)
+    implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
 
     // Logging
     implementation("ch.qos.logback:logback-classic:1.4.14")

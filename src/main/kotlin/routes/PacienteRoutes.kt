@@ -1,5 +1,6 @@
 package com.example.routes
 
+import com.example.models.Paciente
 import com.example.models.Response
 import com.example.services.PacienteService
 import io.ktor.http.*
@@ -7,8 +8,8 @@ import io.ktor.server.application.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.encodeToString
 
 fun Route.pacienteRoutes(pacienteService: PacienteService) {
 
@@ -47,10 +48,7 @@ fun Route.pacienteRoutes(pacienteService: PacienteService) {
                 HttpStatusCode.Created,
                 Response(
                     "Paciente registrado exitosamente",
-                    Json.encodeToString(
-                        com.example.models.Paciente.serializer(),
-                        paciente
-                    )
+                    Json.encodeToString<Paciente>(paciente)
                 )
             )
         }

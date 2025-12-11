@@ -1,0 +1,257 @@
+### Registrar Paciente 1
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=Juan Pérez&edad=30&prioridad=1
+
+
+### Registrar Paciente 2
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=María García&edad=25&prioridad=2
+
+
+### Registrar Paciente 3
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=Carlos López&edad=45&prioridad=1
+
+
+### Registrar Paciente 4
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=Ana Martínez&edad=30&prioridad=2
+
+
+### Registrar Paciente 5
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=Pedro Sánchez&edad=55&prioridad=3
+
+
+### Ver todos los pacientes registrados
+GET http://localhost:8080/pacientes
+
+
+### Agregar Paciente 1 a la cola
+POST http://localhost:8080/cola/agregar
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=1
+
+
+### Agregar Paciente 2 a la cola
+POST http://localhost:8080/cola/agregar
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=2
+
+
+### Agregar Paciente 3 a la cola
+POST http://localhost:8080/cola/agregar
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=3
+
+
+### Ver cola de espera actual
+GET http://localhost:8080/cola/ver
+
+
+### Atender siguiente paciente (desencolar)
+GET http://localhost:8080/cola/atender
+
+
+### Ver cola después de atender
+GET http://localhost:8080/cola/ver
+
+### Activar Paciente 1
+POST http://localhost:8080/activos/1
+
+
+### Activar Paciente 2
+POST http://localhost:8080/activos/2
+
+
+### Intentar activar Paciente 1 nuevamente (debería fallar - ya está activo)
+POST http://localhost:8080/activos/1
+
+
+### Activar Paciente 5
+POST http://localhost:8080/activos/5
+
+
+### Ver todos los pacientes activos
+GET http://localhost:8080/activos
+
+
+### Desactivar Paciente 2
+DELETE http://localhost:8080/activos/2
+
+
+### Ver activos después de desactivar
+GET http://localhost:8080/activos
+
+
+### Crear Cita 1 para Paciente 1
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=1&fecha=2024-12-15&descripcion=Rehabilitación de rodilla
+
+
+### Crear Cita 2 para Paciente 1
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=1&fecha=2024-12-20&descripcion=Seguimiento rehabilitación
+
+
+### Crear Cita 3 para Paciente 1
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=1&fecha=2024-12-25&descripcion=Evaluación final
+
+
+### Crear Cita para Paciente 2
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=2&fecha=2024-12-16&descripcion=Terapia de espalda
+
+
+### Crear Cita para Paciente 3
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=3&fecha=2024-12-18&descripcion=Electroestimulación
+
+
+### Ver citas de Paciente 1 (Diccionario - O(1))
+GET http://localhost:8080/citas/1
+
+
+### Ver citas de Paciente 2
+GET http://localhost:8080/citas/2
+
+
+### Ver todas las citas del sistema
+GET http://localhost:8080/citas
+
+
+### Buscar pacientes de 30 años
+GET http://localhost:8080/arbol/edad/30
+
+
+### Buscar pacientes de 25 años
+GET http://localhost:8080/arbol/edad/25
+
+
+### Buscar pacientes de 45 años
+GET http://localhost:8080/arbol/edad/45
+
+
+### Ver pacientes ordenados por edad (recorrido in-orden del árbol)
+GET http://localhost:8080/arbol/ordenado
+
+
+### Ver historial completo de acciones
+GET http://localhost:8080/historial
+
+
+### Deshacer última acción
+POST http://localhost:8080/historial/deshacer
+
+
+### Ver historial después de deshacer
+GET http://localhost:8080/historial
+
+
+### Deshacer otra acción
+POST http://localhost:8080/historial/deshacer
+
+
+### Ver estadísticas completas del sistema
+GET http://localhost:8080/estadisticas
+
+
+### Error: Paciente sin nombre
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+edad=30&prioridad=1
+
+
+### Error: Agregar a cola paciente inexistente
+POST http://localhost:8080/cola/agregar
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=999
+
+
+### Error: Atender cuando no hay nadie en cola
+GET http://localhost:8080/cola/atender
+
+
+### Error: Crear cita para paciente inexistente
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=999&fecha=2024-12-15&descripcion=Test
+
+
+### Error: Desactivar paciente que no está activo
+DELETE http://localhost:8080/activos/999
+
+
+### PASO 1: Registrar paciente nuevo
+POST http://localhost:8080/pacientes
+Content-Type: application/x-www-form-urlencoded
+
+nombre=Laura Fernández&edad=35&prioridad=1
+
+### PASO 2: Verificar registro (debe ser ID 6)
+GET http://localhost:8080/pacientes
+
+
+### PASO 3: Activar al nuevo paciente
+POST http://localhost:8080/activos/6
+
+
+### PASO 4: Agregar a cola de espera
+POST http://localhost:8080/cola/agregar
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=6
+
+
+### PASO 5: Ver posición en cola
+GET http://localhost:8080/cola/ver
+
+
+### PASO 6: Atender paciente
+GET http://localhost:8080/cola/atender
+
+
+### PASO 7: Crear cita de seguimiento
+POST http://localhost:8080/citas
+Content-Type: application/x-www-form-urlencoded
+
+pacienteId=6&fecha=2024-12-22&descripcion=Consulta inicial
+
+
+### PASO 8: Ver las citas del paciente
+GET http://localhost:8080/citas/6
+
+
+### PASO 9: Buscar otros pacientes de la misma edad (35)
+GET http://localhost:8080/arbol/edad/35
+
+
+### PASO 10: Ver estadísticas finales
+GET http://localhost:8080/estadisticas
