@@ -14,9 +14,9 @@ object DatabaseConfig {
 
     private val DB_HOST = dotenv["DB_HOST"] ?: "localhost"
     private val DB_PORT = dotenv["DB_PORT"] ?: "5432"
-    private val DB_NAME = dotenv["DB_NAME"] ?: "physiotime_db"
+    private val DB_NAME = dotenv["DB_NAME"] ?: "db_prueba"
     private val DB_USER = dotenv["DB_USER"] ?: "postgres"
-    private val DB_PASSWORD = dotenv["DB_PASSWORD"] ?: "postgres"
+    private val DB_PASSWORD = dotenv["DB_PASSWORD"] ?: "12345"
 
     private val DB_URL = "jdbc:postgresql://$DB_HOST:$DB_PORT/$DB_NAME"
 
@@ -24,15 +24,15 @@ object DatabaseConfig {
         try {
             Class.forName(JDBC_DRIVER)
             val connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)
-            println("✅ Conexión exitosa a PostgreSQL")
-            println("   📍 Host: $DB_HOST:$DB_PORT")
-            println("   📊 Base de datos: $DB_NAME")
+            println("Conexión exitosa a PostgreSQL")
+            println("Host: $DB_HOST:$DB_PORT")
+            println("Base de datos: $DB_NAME")
             return connection
         } catch (e: Exception) {
-            println("❌ Error al conectar a PostgreSQL:")
-            println("   URL: $DB_URL")
-            println("   Usuario: $DB_USER")
-            println("   Error: ${e.message}")
+            println("Error al conectar a PostgreSQL:")
+            println("URL: $DB_URL")
+            println("Usuario: $DB_USER")
+            println("Error: ${e.message}")
             throw e
         }
     }
@@ -73,10 +73,10 @@ object DatabaseConfig {
                 )
             """)
 
-            println("✅ Tablas inicializadas correctamente")
+            println("Tablas inicializadas correctamente")
 
         } catch (e: Exception) {
-            println("❌ Error al crear tablas: ${e.message}")
+            println("Error al crear tablas: ${e.message}")
             throw e
         } finally {
             statement.close()

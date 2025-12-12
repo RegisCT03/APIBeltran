@@ -1,6 +1,6 @@
 package com.example.routes
 
-import com.example.models.Response
+import com.example.models.*
 import com.example.services.ColaService
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -39,10 +39,10 @@ fun Route.colaRoutes(colaService: ColaService) {
             colaService.atenderSiguiente()
                 .onSuccess { paciente ->
                     call.respond(
-                        mapOf(
-                            "mensaje" to "Atendiendo a paciente",
-                            "paciente" to paciente,
-                            "pacientes_restantes" to colaService.tamanio()
+                        AtenderPacienteResponse(
+                            mensaje = "Atendiendo a paciente",
+                            paciente = paciente,
+                            pacientes_restantes = colaService.tamanio()
                         )
                     )
                 }
@@ -57,10 +57,10 @@ fun Route.colaRoutes(colaService: ColaService) {
         get("/ver") {
             val cola = colaService.verCola()
             call.respond(
-                mapOf(
-                    "total_en_cola" to cola.size,
-                    "siguiente" to colaService.verSiguiente(),
-                    "cola" to cola
+                VerColaResponse(
+                    total_en_cola = cola.size,
+                    siguiente = colaService.verSiguiente(),
+                    cola = cola
                 )
             )
         }

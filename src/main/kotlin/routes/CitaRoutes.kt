@@ -1,7 +1,6 @@
 package com.example.routes
 
-import com.example.models.Cita
-import com.example.models.Response
+import com.example.models.*
 import com.example.services.CitaService
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -65,22 +64,26 @@ fun Route.citaRoutes(citaService: CitaService) {
 
             val citas = citaService.obtenerPorPaciente(pacienteId)
             call.respond(
-                mapOf(
-                    "paciente_id" to pacienteId,
-                    "cantidad_citas" to citas.size,
-                    "citas" to citas
+                CitasPacienteResponse(
+                    paciente_id = pacienteId,
+                    cantidad_citas = citas.size,
+                    citas = citas
                 )
             )
         }
 
         get {
             val citas = citaService.obtenerTodas()
-            val estadisticas = citaService.obtenerEstadisticas()
+            val stats = citaService.obtenerEstadisticas()
 
             call.respond(
-                mapOf(
-                    "estadisticas" to estadisticas,
-                    "citas" to citas
+                TodasCitasResponse(
+                    estadisticas = EstadisticasCitas(
+                        pacientes_con_citas = stats["pacientes_con_citas"] as Int,
+                        total_citas = stats["total_citas"] as Int,
+                        promedio_citas_por_paciente = stats["promedio_citas_por_paciente"] as Double
+                    ),
+                    citas = citas
                 )
             )
         }

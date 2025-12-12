@@ -1,6 +1,6 @@
 package com.example.routes
 
-import com.example.models.Response
+import com.example.models.*
 import com.example.services.ActivosService
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -62,10 +62,10 @@ fun Route.activosRoutes(activosService: ActivosService) {
             val pacientesActivos = activosService.obtenerPacientesActivos()
 
             call.respond(
-                mapOf(
-                    "total_activos" to activosService.contarActivos(),
-                    "ids_activos" to idsActivos.sorted(),
-                    "pacientes" to pacientesActivos
+                ActivosResponse(
+                    total_activos = activosService.contarActivos(),
+                    ids_activos = idsActivos.sorted(),
+                    pacientes = pacientesActivos
                 )
             )
         }
@@ -82,9 +82,9 @@ fun Route.activosRoutes(activosService: ActivosService) {
 
             val estaActivo = activosService.estaActivo(id)
             call.respond(
-                mapOf(
-                    "paciente_id" to id,
-                    "esta_activo" to estaActivo
+                VerificarActivoResponse(
+                    paciente_id = id,
+                    esta_activo = estaActivo
                 )
             )
         }

@@ -15,7 +15,7 @@ import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
 
 fun main() {
-    println("\n🚀 Iniciando API de Gestión de Pacientes...")
+    println("\n Iniciando API de Gestión de Pacientes...")
 
     // Mostrar configuración
     DatabaseConfig.imprimirConfiguracion()

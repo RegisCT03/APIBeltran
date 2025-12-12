@@ -1,6 +1,6 @@
 package com.example.routes
 
-import com.example.models.Response
+import com.example.models.*
 import com.example.services.PacienteService
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -17,27 +17,29 @@ fun Route.arbolRoutes(pacienteService: PacienteService) {
             if (edad == null || edad <= 0) {
                 return@get call.respond(
                     HttpStatusCode.BadRequest,
-                    Response("Edad inválida")
+                    Response("Edad inválida. Debe ser un número mayor a 0")
                 )
             }
 
             val pacientes = pacienteService.buscarPorEdad(edad)
+
             call.respond(
-                mapOf(
-                    "edad_buscada" to edad,
-                    "cantidad_encontrados" to pacientes.size,
-                    "pacientes" to pacientes
+                BusquedaEdadResponse(
+                    edad_buscada = edad,
+                    cantidad_encontrados = pacientes.size,
+                    pacientes = pacientes
                 )
             )
         }
 
         get("/ordenado") {
             val pacientesOrdenados = pacienteService.obtenerOrdenadosPorEdad()
+
             call.respond(
-                mapOf(
-                    "mensaje" to "Pacientes ordenados por edad (recorrido in-orden del árbol)",
-                    "cantidad" to pacientesOrdenados.size,
-                    "pacientes" to pacientesOrdenados
+                PacientesOrdenadosResponse(
+                    mensaje = "Pacientes ordenados por edad (recorrido in-orden del árbol)",
+                    cantidad = pacientesOrdenados.size,
+                    pacientes = pacientesOrdenados
                 )
             )
         }
@@ -49,7 +51,7 @@ fun Route.arbolRoutes(pacienteService: PacienteService) {
             if (edadMin == null || edadMax == null) {
                 return@get call.respond(
                     HttpStatusCode.BadRequest,
-                    Response("Se requieren parámetros 'min' y 'max'")
+                    Response("Se requieren parámetros 'min' y 'max' numéricos")
                 )
             }
 
@@ -61,11 +63,12 @@ fun Route.arbolRoutes(pacienteService: PacienteService) {
             }
 
             val pacientes = pacienteService.buscarPorRangoEdad(edadMin, edadMax)
+
             call.respond(
-                mapOf(
-                    "rango" to mapOf("min" to edadMin, "max" to edadMax),
-                    "cantidad" to pacientes.size,
-                    "pacientes" to pacientes
+                BusquedaRangoResponse(
+                    rango = RangoEdad(min = edadMin, max = edadMax),
+                    cantidad = pacientes.size,
+                    pacientes = pacientes
                 )
             )
         }
